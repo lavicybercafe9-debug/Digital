@@ -1,92 +1,293 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="pa">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#081225">
-  <meta name="description" content="LAVI DIGITAL - Learning, rewards, entertainment and job updates in one place.">
-  <title>LAVI DIGITAL</title>
-  <link rel="stylesheet" href="style.css">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#10234d">
+<title>LAVI DIGITAL</title>
+
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;
+ font-family:Arial,sans-serif;
+ background:#f1f5fb;
+ color:#17233d;
+}
+header{
+ background:#10234d;
+ color:white;
+ padding:20px;
+ text-align:center;
+ font-size:25px;
+ font-weight:bold;
+}
+header span{color:#65d6ff}
+main{
+ max-width:750px;
+ margin:25px auto;
+ padding:15px;
+}
+.hero{
+ background:linear-gradient(135deg,#10234d,#2863b5);
+ color:white;
+ padding:30px;
+ border-radius:18px;
+ margin-bottom:20px;
+}
+.hero h1{font-size:30px}
+.panel{
+ background:white;
+ padding:22px;
+ border-radius:15px;
+ box-shadow:0 4px 20px #0001;
+ margin-bottom:20px;
+}
+.tabs{
+ display:flex;
+ gap:7px;
+ flex-wrap:wrap;
+ margin-bottom:18px;
+}
+button{
+ border:0;
+ border-radius:9px;
+ padding:12px 15px;
+ background:#2456a5;
+ color:white;
+ font-weight:bold;
+ cursor:pointer;
+}
+.secondary{
+ background:#e8eef9;
+ color:#17396f;
+}
+input{
+ width:100%;
+ padding:13px;
+ margin:8px 0 15px;
+ border:1px solid #ccd5e5;
+ border-radius:9px;
+ font-size:16px;
+}
+label{font-weight:bold}
+.formbtn{width:100%}
+.hidden{display:none!important}
+#message{
+ padding:10px;
+ margin:10px 0;
+ border-radius:8px;
+ display:none;
+ overflow-wrap:anywhere;
+}
+.ok{background:#e7f8ee;color:#17663a}
+.err{background:#fff0f0;color:#a32626}
+.tiles{
+ display:grid;
+ grid-template-columns:1fr 1fr;
+ gap:12px;
+}
+.tile{
+ background:#f0f4fb;
+ padding:18px;
+ border-radius:12px;
+}
+.tile b{display:block;margin-top:8px}
+.note{font-size:13px;color:#68758c}
+footer{
+ text-align:center;
+ padding:20px;
+ color:#71809a;
+}
+a{color:#2456a5;font-weight:bold}
+@media(max-width:400px){
+ .tiles{grid-template-columns:1fr}
+ .hero h1{font-size:25px}
+}
+</style>
 </head>
+
 <body>
-  <header class="topbar">
-    <a class="brand" href="#"><span class="brand-mark">LD</span><span>LAVI <b>DIGITAL</b></span></a>
-    <nav aria-label="Main navigation">
-      <a href="#services">Services</a>
-      <a href="#premium">Premium</a>
-      <a href="#about">About</a>
-    </nav>
-  </header>
 
-  <main>
-    <section class="hero">
-      <div class="hero-copy">
-        <p class="eyebrow">YOUR DIGITAL WORLD</p>
-        <h1>Learn. Play. <span>Grow.</span></h1>
-        <p class="intro">ਪੜ੍ਹਾਈ, ਮਨੋਰੰਜਨ, ਰੋਜ਼ਾਨਾ ਟਾਸਕ ਅਤੇ ਨੌਕਰੀਆਂ ਦੀ ਜਾਣਕਾਰੀ — ਸਭ ਕੁਝ ਇੱਕੋ ਥਾਂ।</p>
-        <a class="primary-btn" href="#services">Explore Services <span aria-hidden="true">→</span></a>
-      </div>
-      <div class="hero-art" aria-label="Lavi Digital">
-        <div class="orb orb-one"></div><div class="orb orb-two"></div>
-        <div class="app-logo">LD</div>
-        <div class="float-card card-top">✨ Your daily hub</div>
-        <div class="float-card card-bottom">📚 Learn something new</div>
-      </div>
-    </section>
+<header>LAVI <span>DIGITAL</span></header>
 
-    <section class="section" id="services">
-      <div class="section-heading">
-        <div><p class="eyebrow">WHAT YOU CAN DO</p><h2>Explore our services</h2></div>
-        <p>Choose a section to explore. More features will be added as the platform develops.</p>
-      </div>
-      <div class="service-grid">
-        <article class="service-card">
-          <div class="service-icon purple">🎁</div><h3>Rewards & Tasks</h3>
-          <p>Daily activities and reward information.</p>
-          <span class="coming">Coming soon</span>
-        </article>
-        <article class="service-card">
-          <div class="service-icon blue">📚</div><h3>Quiz & Education</h3>
-          <p>Punjab GK, practice quizzes and learning resources.</p>
-          <span class="coming">Coming soon</span>
-        </article>
-        <article class="service-card">
-          <div class="service-icon orange">🎬</div><h3>Entertainment</h3>
-          <p>Videos, fun activities and entertainment.</p>
-          <span class="coming">Coming soon</span>
-        </article>
-        <article class="service-card">
-          <div class="service-icon green">📰</div><h3>Jobs & Updates</h3>
-          <p>Government job notices and useful updates.</p>
-          <span class="coming">Coming soon</span>
-        </article>
-      </div>
-    </section>
+<main>
 
-    <section class="ad-slot" aria-label="Advertisement placeholder">
-      <span class="ad-label">ADVERTISEMENT SPACE</span>
-      <p>Ads will appear here after an approved ad network is connected.</p>
-    </section>
+<section class="hero">
+<h1>Welcome to LAVI DIGITAL</h1>
+<p>ਪੜ੍ਹਾਈ, ਮਨੋਰੰਜਨ, ਰੋਜ਼ਾਨਾ ਟਾਸਕ ਅਤੇ ਨੌਕਰੀਆਂ ਦੀ ਜਾਣਕਾਰੀ — ਸਭ ਕੁਝ ਇੱਕੋ ਥਾਂ।</p>
+</section>
 
-    <section class="premium" id="premium">
-      <div>
-        <p class="eyebrow">UPGRADE YOUR EXPERIENCE</p>
-        <h2>LAVI DIGITAL Premium</h2>
-        <p>Premium membership plans are displayed for preview. Online payment and subscription activation are not connected yet.</p>
-      </div>
-      <div class="plans">
-        <div class="plan"><span>Monthly</span><strong>₹299</strong><small>per month</small></div>
-        <div class="plan featured"><span>Yearly</span><strong>₹799</strong><small>per year</small></div>
-      </div>
-    </section>
+<section class="panel" id="authPanel">
 
-    <section class="about" id="about">
-      <h2>About LAVI DIGITAL</h2>
-      <p>A single platform concept bringing learning, entertainment, useful updates and reward activities together.</p>
-    </section>
-  </main>
+<div class="tabs">
+<button id="loginTab" type="button" onclick="showForm('login')">Login</button>
+<button class="secondary" id="signupTab" type="button" onclick="showForm('signup')">Create Account</button>
+<button class="secondary" id="resetTab" type="button" onclick="showForm('reset')">Forgot Password</button>
+</div>
 
-  <footer><span>© <span id="year"></span> LAVI DIGITAL</span><span>Made for learning and growth.</span></footer>
-  <script src="script.js"></script>
+<div id="message"></div>
+
+<form id="loginForm">
+<label>Email</label>
+<input id="loginEmail" type="email" required placeholder="Enter email">
+
+<label>Password</label>
+<input id="loginPassword" type="password" required placeholder="Enter password">
+
+<button class="formbtn" type="submit">Login</button>
+</form>
+
+<form id="signupForm" class="hidden">
+<label>Your Name</label>
+<input id="signupName" type="text" required placeholder="Enter name">
+
+<label>Email</label>
+<input id="signupEmail" type="email" required placeholder="Enter email">
+
+<label>Password</label>
+<input id="signupPassword" type="password" minlength="6" required placeholder="Minimum 6 characters">
+
+<button class="formbtn" type="submit">Create Account</button>
+</form>
+
+<form id="resetForm" class="hidden">
+<label>Registered Email</label>
+<input id="resetEmail" type="email" required placeholder="Enter email">
+
+<button class="formbtn" type="submit">Send Reset Link</button>
+</form>
+
+<p class="note">Account ਬਣਾਉਣ ਲਈ ਇੰਟਰਨੈੱਟ ਚਾਲੂ ਰੱਖੋ।</p>
+</section>
+
+<section class="panel hidden" id="dashboard">
+
+<h2>Welcome to Dashboard</h2>
+<p id="welcome"></p>
+
+<div class="tiles">
+<div class="tile">📚<b>Study Materials</b></div>
+<div class="tile">📝<b>Quiz & Practice</b></div>
+<div class="tile">🎁<b>Rewards & Tasks</b></div>
+<div class="tile">📰<b>Jobs & Updates</b></div>
+</div>
+
+<p id="adminArea" class="hidden">
+<a href="admin.html">Open Admin Panel</a>
+</p>
+
+<button id="logoutBtn" type="button">Logout</button>
+
+</section>
+</main>
+
+<footer>© <span id="year"></span> LAVI DIGITAL</footer>
+
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+
+<script>
+
+const firebaseConfig = {
+apiKey: "AIzaSyD5Q7eTx7Y4-TLmD8mftBUdrZM4CP9VObg",
+authDomain: "lavi-digital-de5d5.firebaseapp.com",
+projectId: "lavi-digital-de5d5",
+storageBucket: "lavi-digital-de5d5.firebasestorage.app",
+messagingSenderId: "1097018519262",
+appId: "1:1097018519262:web:dbb73b40cac43a3dc51c4f"
+};
+
+// ਆਪਣੀ Admin Email ਇੱਥੇ ਲਿਖੋ
+const ADMIN_EMAIL = "YOUR_ADMIN_EMAIL_HERE";
+
+firebase.initializeApp(firebaseConfig);
+const auth = firebase.auth();
+
+const $ = id => document.getElementById(id);
+
+$("year").textContent = new Date().getFullYear();
+
+function showMessage(text,type){
+ const box=$("message");
+ box.textContent=text;
+ box.className=type;
+ box.style.display="block";
+}
+
+function showForm(which){
+ ["login","signup","reset"].forEach(x=>{
+  $(x+"Form").classList.toggle("hidden",x!==which);
+  $(x+"Tab").className=x===which?"":"secondary";
+ });
+ $("message").style.display="none";
+}
+
+$("loginForm").addEventListener("submit",async e=>{
+ e.preventDefault();
+ try{
+  await auth.signInWithEmailAndPassword(
+   $("loginEmail").value.trim(),
+   $("loginPassword").value
+  );
+ }catch(err){
+  showMessage(err.message,"err");
+ }
+});
+
+$("signupForm").addEventListener("submit",async e=>{
+ e.preventDefault();
+ try{
+  const result=await auth.createUserWithEmailAndPassword(
+   $("signupEmail").value.trim(),
+   $("signupPassword").value
+  );
+  await result.user.updateProfile({
+   displayName:$("signupName").value.trim()
+  });
+  showMessage("Account created successfully","ok");
+ }catch(err){
+  showMessage(err.message,"err");
+ }
+});
+
+$("resetForm").addEventListener("submit",async e=>{
+ e.preventDefault();
+ try{
+  await auth.sendPasswordResetEmail(
+   $("resetEmail").value.trim()
+  );
+  showMessage("Password reset link sent. Email check karo.","ok");
+ }catch(err){
+  showMessage(err.message,"err");
+ }
+});
+
+$("logoutBtn").addEventListener("click",async()=>{
+ await auth.signOut();
+});
+
+auth.onAuthStateChanged(user=>{
+ if(user){
+  $("authPanel").classList.add("hidden");
+  $("dashboard").classList.remove("hidden");
+
+  $("welcome").textContent=
+   "ਸਤਿ ਸ੍ਰੀ ਅਕਾਲ, "+(user.displayName||user.email);
+
+  $("adminArea").classList.toggle(
+   "hidden",
+   (user.email||"").toLowerCase() !==
+   ADMIN_EMAIL.toLowerCase()
+  );
+
+ }else{
+  $("authPanel").classList.remove("hidden");
+  $("dashboard").classList.add("hidden");
+  showForm("login");
+ }
+});
+
+</script>
 </body>
 </html>
