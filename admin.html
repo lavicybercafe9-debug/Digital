@@ -2,114 +2,171 @@
 <html lang="pa">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>LAVI DIGITAL - Admin</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>LAVI DIGITAL</title>
 <style>
 *{box-sizing:border-box}
-body{margin:0;font-family:Arial,sans-serif;background:#f3f5f9;color:#172033}
-.wrap{max-width:1000px;margin:25px auto;padding:15px}
-.panel{background:white;padding:22px;border-radius:14px;box-shadow:0 4px 18px #00000010;margin-bottom:18px}
-h1,h2{margin-top:0}
+body{margin:0;font-family:Arial,sans-serif;background:#f3f6fc;color:#17243a}
+header{background:#142d59;color:white;padding:20px}
+header h1{margin:0}
+header p{color:#d5e3ff;margin-bottom:0}
+.container{max-width:1050px;margin:auto;padding:14px}
+.card{background:white;padding:18px;border-radius:14px;margin:14px 0;box-shadow:0 3px 14px #0001}
+input,select,textarea{width:100%;padding:12px;margin:7px 0 13px;border:1px solid #ccd5e3;border-radius:8px;font-size:15px}
+textarea{min-height:85px}
+button{background:#155eef;color:white;border:0;padding:11px 15px;border-radius:8px;margin:4px;cursor:pointer}
+button.gray{background:#475467}
+button.red{background:#d92d20}
+button.green{background:#087443}
+button:disabled{opacity:.5}
+.hidden{display:none!important}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(135px,1fr));gap:10px}
+.tile{background:#eaf1ff;color:#17449b;padding:18px 8px;border-radius:12px;text-align:center;font-weight:bold;cursor:pointer}
+.tabs{display:flex;gap:5px;overflow-x:auto}
+.tabs button{white-space:nowrap}
+.item{border:1px solid #e5e9f0;border-radius:10px;padding:14px;margin:10px 0}
 .muted{color:#667085}
-.field{width:100%;padding:12px;margin:8px 0 14px;border:1px solid #ccd3df;border-radius:8px;font-size:16px}
-button{background:#155eef;color:white;border:0;border-radius:8px;padding:12px 18px;font-size:15px;cursor:pointer;margin:4px}
-button.secondary{background:#475467}
-button.danger{background:#d92d20}
-button:disabled{opacity:.6}
-.hidden{display:none}
-.error{color:#b42318}
-.success{color:#067647}
-table{width:100%;border-collapse:collapse}
-th,td{text-align:left;padding:12px;border-bottom:1px solid #eaecf0;overflow-wrap:anywhere}
-th{background:#f8fafc}
-.tablewrap{overflow-x:auto}
-.top{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.error{color:#c62828}
+.success{color:#087443}
 a{color:#155eef}
 </style>
 </head>
 <body>
-<div class="wrap">
-<section id="loginPanel" class="panel">
-<h1>LAVI DIGITAL</h1>
-<h2>Admin Login</h2>
+
+<header>
+<h1>🌐 LAVI DIGITAL</h1>
+<p>Your Digital World | ਸਾਰੀਆਂ ਸੇਵਾਵਾਂ ਇੱਕੋ ਜਗ੍ਹਾ</p>
+</header>
+
+<div class="container">
+
+<section id="auth" class="card">
+<h2>Welcome to LAVI DIGITAL</h2>
+<div class="tabs">
+<button onclick="showAuth('login')">User Login</button>
+<button onclick="showAuth('signup')">Create Account</button>
+<button onclick="showAuth('admin')">Admin Login</button>
+</div>
+<h3 id="authHeading">User Login</h3>
+<div id="nameBox" class="hidden">
+<label>Full Name</label>
+<input id="name" placeholder="Enter your name">
+</div>
 <label>Email</label>
-<input class="field" id="email" type="email" placeholder="Admin email">
+<input id="email" type="email" placeholder="Email Address">
 <label>Password</label>
-<input class="field" id="password" type="password" placeholder="Password">
-<button id="loginBtn">Login</button>
-<p id="loginMessage" class="error"></p>
+<input id="password" type="password" placeholder="Password">
+<button id="authBtn" onclick="authenticate()">Login</button>
+<button class="gray" onclick="forgot()">Forgot Password?</button>
+<p id="authMsg"></p>
 </section>
 
-<section id="dashboard" class="hidden">
-<div class="panel top">
-<div><h1>Welcome Admin</h1><p class="muted" id="signedInAs"></p></div>
-<button class="secondary" id="logoutBtn">Logout</button>
+<section id="app" class="hidden">
+<div class="card">
+<h2 id="welcome">Welcome</h2>
+<p id="accountInfo" class="muted"></p>
+<button class="red" onclick="logout()">Logout</button>
 </div>
 
-<div class="panel">
-<h2>Upload Study Material (PDF)</h2>
-<p class="muted">All competitive exams ਲਈ PDF notes ਇੱਥੋਂ upload ਕਰੋ। ਵੱਧ ਤੋਂ ਵੱਧ file size 15 MB ਹੈ।</p>
-<form id="materialForm">
-<label>Exam Category</label>
-<select class="field" id="materialCategory" required>
-<option value="">Select exam</option>
-<option>Punjab Police</option><option>PSSSB / Patwari</option>
-<option>SSC</option><option>Railway</option><option>Banking</option>
-<option>Army / Defence</option><option>Teaching Exams</option>
-<option>UPSC / State Exams</option><option>Other Competitive Exams</option>
+<section id="adminArea" class="hidden">
+<div class="card">
+<h2>🛡️ Admin Panel</h2>
+<p class="muted">Manage LAVI DIGITAL</p>
+<div class="grid">
+<div class="tile" onclick="adminType('materials')">📚<br>Study Material</div>
+<div class="tile" onclick="adminType('quizzes')">📝<br>Quiz</div>
+<div class="tile" onclick="adminType('jobs')">💼<br>Jobs</div>
+<div class="tile" onclick="adminType('notices')">🔔<br>Notifications</div>
+<div class="tile" onclick="adminType('videos')">🎬<br>Videos</div>
+<div class="tile" onclick="adminType('services')">🌐<br>Services</div>
+</div>
+</div>
+
+<div class="card">
+<h3>Add New Content</h3>
+<form id="contentForm">
+<label>Content Type</label>
+<select id="contentType">
+<option value="materials">Study Material</option>
+<option value="quizzes">Quiz</option>
+<option value="jobs">Jobs</option>
+<option value="notices">Notifications</option>
+<option value="videos">Videos</option>
+<option value="services">Digital Services</option>
 </select>
-<label>Subject</label>
-<select class="field" id="materialSubject" required>
-<option value="">Select subject</option>
-<option>Punjab GK</option><option>India GK</option><option>Current Affairs</option>
-<option>Maths</option><option>Reasoning</option><option>Punjabi</option>
-<option>English</option><option>General Science</option><option>Computer</option>
-<option>Mock Test</option><option>Other</option>
-</select>
-<label>PDF Title</label>
-<input class="field" id="materialTitle" type="text" maxlength="100" required placeholder="Example: Punjab GK Notes">
-<label>Select PDF File</label>
-<input class="field" id="materialFile" type="file" accept="application/pdf,.pdf" required>
-<button type="submit" id="uploadBtn">Upload PDF</button>
-<p id="uploadMessage" class="muted"></p>
+<label>Title</label>
+<input id="contentTitle" required placeholder="Enter title">
+<label>Category / Subject</label>
+<input id="contentCategory" placeholder="Example: Punjab GK">
+<label>Description</label>
+<textarea id="contentDescription" placeholder="Write details"></textarea>
+<label>PDF / Website / Video Link</label>
+<input id="contentLink" type="url" placeholder="https://...">
+<label>Quiz Questions (Quiz only)</label>
+<textarea id="quizQuestions" placeholder='[{"q":"Punjab di rajdhani?","options":["Chandigarh","Amritsar","Ludhiana"],"answer":0}]'></textarea>
+<button type="submit" id="saveBtn">Publish Content</button>
+<p id="saveMsg"></p>
 </form>
 </div>
 
-<div class="panel">
-<div class="top"><div><h2>Uploaded Study Material</h2><p class="muted">Uploaded PDFs ਦੀ list</p></div><button id="refreshMaterialsBtn">Refresh</button></div>
-<p id="materialsStatus" class="muted">Loading...</p>
-<div class="tablewrap">
-<table><thead><tr><th>Title</th><th>Exam</th><th>Subject</th><th>PDF</th><th>Action</th></tr></thead>
-<tbody id="materialsBody"></tbody></table>
-</div>
+<div class="card">
+<h3>📊 Manage Published Content</h3>
+<button onclick="loadAdminContent()">Refresh</button>
+<div id="adminContentList"></div>
 </div>
 
-<div class="panel">
-<h2>Add New User</h2>
-<form id="addUserForm">
-<label>User Name</label><input class="field" id="newName" type="text" required placeholder="Enter user name">
-<label>Email / Login ID</label><input class="field" id="newEmail" type="email" required placeholder="Enter email">
-<label>Password</label><input class="field" id="newPassword" type="password" minlength="6" required placeholder="Minimum 6 characters">
-<button type="submit" id="createUserBtn">Create User</button>
-<p id="createUserMessage" class="muted"></p>
-</form>
-</div>
-
-<div class="panel">
-<div class="top"><div><h2>Users Management</h2><p class="muted">All registered users</p></div><button id="refreshBtn">Refresh Users</button></div>
-<p id="status" class="muted">Loading users...</p>
-<div class="tablewrap"><table><thead><tr><th>Name</th><th>Email</th><th>Document ID</th><th>Action</th></tr></thead><tbody id="usersBody"></tbody></table></div>
+<div class="card">
+<h3>👥 Registered Users</h3>
+<button onclick="loadUsers()">Refresh Users</button>
+<div id="usersList"></div>
 </div>
 </section>
+
+<section id="userArea">
+<div class="card">
+<h2>📱 User Dashboard</h2>
+<div class="grid">
+<div class="tile" onclick="loadSection('materials')">📚<br>Study Material</div>
+<div class="tile" onclick="loadSection('quizzes')">📝<br>Online Quiz</div>
+<div class="tile" onclick="loadSection('jobs')">💼<br>Latest Jobs</div>
+<div class="tile" onclick="loadSection('notices')">🔔<br>Notifications</div>
+<div class="tile" onclick="loadSection('videos')">🎬<br>Videos</div>
+<div class="tile" onclick="loadSection('services')">🌐<br>Digital Services</div>
+<div class="tile" onclick="loadProfile()">👤<br>My Profile</div>
+</div>
+</div>
+</section>
+
+<div class="card">
+<button class="gray" onclick="home()">🏠 Home</button>
+<h2 id="sectionHeading">Welcome</h2>
+<div id="sectionContent">ਆਪਣੀ ਪਸੰਦ ਦੀ ਸੇਵਾ ਚੁਣੋ।</div>
+</div>
+</section>
+
+<footer style="text-align:center;padding:20px;color:#667085">
+© 2026 LAVI DIGITAL | All Rights Reserved
+</footer>
 </div>
 
 <script type="module">
-import {initializeApp} from "https://www.gstatic.com/firebasejs/11.6.0/firebase-app.js";
-import {getAuth,signInWithEmailAndPassword,onAuthStateChanged,signOut,createUserWithEmailAndPassword} from "https://www.gstatic.com/firebasejs/11.6.0/firebase-auth.js";
-import {getFirestore,collection,getDocs,deleteDoc,doc,setDoc,serverTimestamp,addDoc} from "https://www.gstatic.com/firebasejs/11.6.0/firebase-firestore.js";
-import {getStorage,ref,uploadBytes,getDownloadURL,deleteObject} from "https://www.gstatic.com/firebasejs/11.6.0/firebase-storage.js";
+import {initializeApp}
+from "https://www.gstatic.com/firebasejs/11.6.0/firebase-app.js";
 
-const firebaseConfig = {
+import {
+getAuth,signInWithEmailAndPassword,
+createUserWithEmailAndPassword,
+onAuthStateChanged,signOut,
+sendPasswordResetEmail
+} from "https://www.gstatic.com/firebasejs/11.6.0/firebase-auth.js";
+
+import {
+getFirestore,collection,addDoc,
+getDocs,doc,setDoc,deleteDoc,
+serverTimestamp,getDoc
+} from "https://www.gstatic.com/firebasejs/11.6.0/firebase-firestore.js";
+
+const firebaseConfig={
 apiKey:"AIzaSyD5Q7eTx7Y4-TLmD8mftBUdrZM4CP9VObg",
 authDomain:"lavi-digital-de5d5.firebaseapp.com",
 projectId:"lavi-digital-de5d5",
@@ -117,157 +174,432 @@ storageBucket:"lavi-digital-de5d5.firebasestorage.app",
 messagingSenderId:"1097018519262",
 appId:"1:1097018519262:web:dbb73b40cac43a3dc51c4f"
 };
+
 const ADMIN_EMAIL="lavicybercafe9@gmail.com";
 const app=initializeApp(firebaseConfig);
 const auth=getAuth(app);
 const db=getFirestore(app);
-const storage=getStorage(app);
-const secondaryApp=initializeApp(firebaseConfig,"LAVI-USER-CREATION");
-const secondaryAuth=getAuth(secondaryApp);
 const $=id=>document.getElementById(id);
 
-function isAdmin(){return !!auth.currentUser && auth.currentUser.email===ADMIN_EMAIL;}
+let authMode="login";
+let currentUser=null;
+let isAdmin=false;
 
-$("loginBtn").addEventListener("click",async()=>{
-$("loginMessage").textContent="";
-const email=$("email").value.trim(),password=$("password").value;
-if(!email||!password){$("loginMessage").textContent="Email te password pao.";return;}
-try{await signInWithEmailAndPassword(auth,email,password);}
-catch(e){$("loginMessage").textContent="Login nahi hoya: "+e.message;}
+const labels={
+materials:"📚 Study Material",
+quizzes:"📝 Online Quiz",
+jobs:"💼 Latest Jobs",
+notices:"🔔 Notifications",
+videos:"🎬 Videos",
+services:"🌐 Digital Services"
+};
+
+function showMessage(id,msg,type="error"){
+$(id).textContent=msg;
+$(id).className=type;
+}
+
+function showAuth(mode){
+authMode=mode;
+$("authHeading").textContent=
+mode==="signup"?"Create Account":
+mode==="admin"?"Admin Login":"User Login";
+$("authBtn").textContent=
+mode==="signup"?"Create Account":"Login";
+$("nameBox").classList.toggle("hidden",mode!=="signup");
+$("authMsg").textContent="";
+$("auth").classList.remove("hidden");
+$("app").classList.add("hidden");
+}
+
+window.showAuth=showAuth;
+
+window.authenticate=async function(){
+const email=$("email").value.trim().toLowerCase();
+const password=$("password").value;
+const name=$("name").value.trim();
+
+if(!email||!password){
+showMessage("authMsg","Email te password pao.");
+return;
+}
+if(authMode==="signup"&&!name){
+showMessage("authMsg","Apna naam pao.");
+return;
+}
+if(authMode==="admin"&&email!==ADMIN_EMAIL){
+showMessage("authMsg","Admin email sahi nahi hai.");
+return;
+}
+
+$("authBtn").disabled=true;
+showMessage("authMsg","Please wait...","muted");
+
+try{
+if(authMode==="signup"){
+const result=await createUserWithEmailAndPassword(auth,email,password);
+await setDoc(doc(db,"users",result.user.uid),{
+uid:result.user.uid,
+name:name,
+email:email,
+createdAt:serverTimestamp()
 });
-$("logoutBtn").addEventListener("click",()=>signOut(auth));
-$("refreshBtn").addEventListener("click",loadUsers);
-$("refreshMaterialsBtn").addEventListener("click",loadMaterials);
+}else{
+await signInWithEmailAndPassword(auth,email,password);
+}
+}catch(e){
+showMessage("authMsg","Error: "+e.message);
+}finally{
+$("authBtn").disabled=false;
+}
+};
+
+window.forgot=async function(){
+const email=$("email").value.trim();
+if(!email){
+showMessage("authMsg","Pehla email pao.");
+return;
+}
+try{
+await sendPasswordResetEmail(auth,email);
+showMessage("authMsg","Password reset email bhej ditti gayi hai.","success");
+}catch(e){
+showMessage("authMsg",e.message);
+}
+};
+
+window.logout=()=>signOut(auth);
 
 onAuthStateChanged(auth,async user=>{
-if(user && user.email===ADMIN_EMAIL){
-$("loginPanel").classList.add("hidden");$("dashboard").classList.remove("hidden");
-$("signedInAs").textContent="Signed in: "+user.email;
-await loadUsers();await loadMaterials();
+currentUser=user;
+if(!user){
+$("auth").classList.remove("hidden");
+$("app").classList.add("hidden");
+return;
+}
+
+isAdmin=user.email.toLowerCase()===ADMIN_EMAIL;
+
+if(!isAdmin){
+try{
+const profile=await getDoc(doc(db,"users",user.uid));
+if(!profile.exists()){
+await setDoc(doc(db,"users",user.uid),{
+uid:user.uid,email:user.email,
+name:user.displayName||user.email,
+createdAt:serverTimestamp()
+});
+}
+}catch(e){
+console.error(e);
+}
+}
+
+$("auth").classList.add("hidden");
+$("app").classList.remove("hidden");
+$("adminArea").classList.toggle("hidden",!isAdmin);
+$("userArea").classList.toggle("hidden",isAdmin);
+$("welcome").textContent=isAdmin?
+"Welcome Admin":"Welcome to LAVI DIGITAL";
+$("accountInfo").textContent=user.email;
+
+home();
+if(isAdmin){
+loadAdminContent();
+loadUsers();
+}
+});
+
+window.home=function(){
+$("sectionHeading").textContent="🏠 Dashboard";
+$("sectionContent").textContent="ਆਪਣੀ ਪਸੰਦ ਦੀ ਸੇਵਾ ਚੁਣੋ।";
+};
+
+window.adminType=function(type){
+$("contentType").value=type;
+$("contentForm").scrollIntoView({behavior:"smooth"});
+};
+
+$("contentForm").addEventListener("submit",async e=>{
+e.preventDefault();
+if(!isAdmin||!currentUser)return;
+
+const type=$("contentType").value;
+const title=$("contentTitle").value.trim();
+const category=$("contentCategory").value.trim();
+const description=$("contentDescription").value.trim();
+const link=$("contentLink").value.trim();
+let questions=[];
+
+if(type==="quizzes"){
+try{
+questions=JSON.parse($("quizQuestions").value);
+if(!Array.isArray(questions)||!questions.length)
+throw new Error("Questions list empty");
+for(const q of questions){
+if(typeof q.q!=="string"||
+!Array.isArray(q.options)||
+q.options.length<2||
+!Number.isInteger(q.answer)||
+q.answer<0||q.answer>=q.options.length)
+throw new Error("Quiz format galat hai");
+}
+}catch(err){
+showMessage("saveMsg","Quiz JSON error: "+err.message);
+return;
+}
+}
+
+$("saveBtn").disabled=true;
+showMessage("saveMsg","Publishing...","muted");
+
+try{
+await addDoc(collection(db,type),{
+title,category,description,link,
+questions,
+createdAt:serverTimestamp(),
+createdBy:currentUser.uid,
+createdByEmail:currentUser.email
+});
+$("contentForm").reset();
+showMessage("saveMsg","Successfully published!","success");
+await loadAdminContent();
+}catch(err){
+showMessage("saveMsg","Error: "+err.message);
+}finally{
+$("saveBtn").disabled=false;
+}
+});
+
+function makeItem(item){
+const div=document.createElement("div");
+div.className="item";
+const h=document.createElement("h3");
+h.textContent=item.title||"Untitled";
+div.appendChild(h);
+
+if(item.category){
+const cat=document.createElement("p");
+cat.className="muted";
+cat.textContent=item.category;
+div.appendChild(cat);
+}
+if(item.description){
+const p=document.createElement("p");
+p.textContent=item.description;
+div.appendChild(p);
+}
+if(item.link){
+const a=document.createElement("a");
+a.href=item.link;
+a.target="_blank";
+a.rel="noopener noreferrer";
+a.textContent="Open Link / PDF";
+div.appendChild(a);
+}
+return div;
+}
+
+window.loadSection=async function(type){
+$("sectionHeading").textContent=labels[type]||type;
+$("sectionContent").textContent="Loading...";
+try{
+const snap=await getDocs(collection(db,type));
+$("sectionContent").replaceChildren();
+
+if(snap.empty){
+$("sectionContent").textContent="ਹਾਲੇ ਕੋਈ ਜਾਣਕਾਰੀ ਉਪਲਬਧ ਨਹੀਂ ਹੈ।";
+return;
+}
+
+snap.forEach(d=>{
+const item={id:d.id,...d.data()};
+const div=makeItem(item);
+
+if(type==="quizzes"){
+const btn=document.createElement("button");
+btn.textContent="Start Quiz";
+btn.onclick=()=>startQuiz(item);
+div.appendChild(btn);
+}
+$("sectionContent").appendChild(div);
+});
+}catch(e){
+$("sectionContent").textContent="Error: "+e.message;
+}
+};
+
+window.startQuiz=function(item){
+const questions=item.questions;
+const area=$("sectionContent");
+area.replaceChildren();
+
+if(!Array.isArray(questions)||!questions.length){
+area.textContent="Quiz questions available nahi.";
+return;
+}
+
+let score=0,index=0;
+const heading=document.createElement("h3");
+heading.textContent=item.title;
+area.appendChild(heading);
+
+const question=document.createElement("p");
+area.appendChild(question);
+const options=document.createElement("div");
+area.appendChild(options);
+const next=document.createElement("button");
+next.textContent="Next";
+area.appendChild(next);
+const feedback=document.createElement("p");
+area.appendChild(feedback);
+
+function render(){
+const q=questions[index];
+question.textContent=(index+1)+". "+q.q;
+options.replaceChildren();
+feedback.textContent="";
+q.options.forEach((option,i)=>{
+const label=document.createElement("label");
+label.style.display="block";
+label.style.padding="9px";
+const radio=document.createElement("input");
+radio.type="radio";
+radio.name="answer";
+radio.value=i;
+radio.style.width="auto";
+label.append(radio,document.createTextNode(" "+option));
+options.appendChild(label);
+});
+next.textContent=index===questions.length-1?"Submit Quiz":"Next";
+}
+next.onclick=async()=>{
+const selected=options.querySelector('input[name="answer"]:checked');
+if(!selected){
+feedback.textContent="ਇੱਕ ਜਵਾਬ ਚੁਣੋ।";
+return;
+}
+if(Number(selected.value)===questions[index].answer)score++;
+index++;
+if(index<questions.length){
+render();
 }else{
-if(user)await signOut(auth);
-$("dashboard").classList.add("hidden");$("loginPanel").classList.remove("hidden");
-}
-});
-
-// Upload PDF to Firebase Storage and save its details in Firestore.
-$("materialForm").addEventListener("submit",async e=>{
-e.preventDefault();
-const message=$("uploadMessage"),btn=$("uploadBtn"),file=$("materialFile").files[0];
-message.className="muted";message.textContent="";
-if(!isAdmin()){message.className="error";message.textContent="Admin login required.";return;}
-if(!file){message.className="error";message.textContent="PDF file select karo.";return;}
-if(file.type!=="application/pdf" && !file.name.toLowerCase().endsWith(".pdf")){
-message.className="error";message.textContent="Sirf PDF file upload kar sakde ho.";return;
-}
-if(file.size>15*1024*1024){message.className="error";message.textContent="PDF 15 MB ton chhoti honi chahidi hai.";return;}
-const title=$("materialTitle").value.trim();
-const category=$("materialCategory").value;
-const subject=$("materialSubject").value;
-const safeName=file.name.replace(/[^a-zA-Z0-9._-]/g,"_");
-const storagePath="study-materials/"+Date.now()+"_"+safeName;
-btn.disabled=true;message.textContent="Uploading PDF... kirpa karke wait karo.";
-let uploadedRef=null;
+area.replaceChildren();
+const result=document.createElement("h2");
+result.textContent="Quiz Completed!";
+const marks=document.createElement("h3");
+marks.textContent="Your Score: "+score+"/"+questions.length;
+area.append(result,marks);
 try{
-uploadedRef=ref(storage,storagePath);
-await uploadBytes(uploadedRef,file,{contentType:"application/pdf"});
-const downloadURL=await getDownloadURL(uploadedRef);
-await addDoc(collection(db,"studyMaterials"),{
-title,category,subject,fileName:file.name,downloadURL,storagePath,
-createdAt:serverTimestamp(),createdBy:auth.currentUser.email
+await addDoc(collection(db,"quizResults"),{
+uid:currentUser.uid,
+email:currentUser.email,
+quizTitle:item.title,
+score,
+total:questions.length,
+createdAt:serverTimestamp()
 });
-$("materialForm").reset();
-message.className="success";message.textContent="PDF successfully upload ho gayi!";
-await loadMaterials();
+}catch(e){
+console.error("Result save error",e);
+}
+const back=document.createElement("button");
+back.textContent="Back to Quizzes";
+back.onclick=()=>loadSection("quizzes");
+area.appendChild(back);
+}
+};
+render();
+};
+
+window.loadProfile=async function(){
+$("sectionHeading").textContent="👤 My Profile";
+$("sectionContent").textContent="Loading...";
+try{
+const snap=await getDoc(doc(db,"users",currentUser.uid));
+const data=snap.exists()?snap.data():{};
+$("sectionContent").replaceChildren();
+const p=document.createElement("p");
+p.textContent="Name: "+(data.name||"-");
+const e=document.createElement("p");
+e.textContent="Email: "+currentUser.email;
+const id=document.createElement("p");
+id.textContent="User ID: "+currentUser.uid;
+$("sectionContent").append(p,e,id);
 }catch(err){
-message.className="error";
-message.textContent="Upload error: "+err.message;
-if(uploadedRef){try{await deleteObject(uploadedRef);}catch(cleanupErr){console.error(cleanupErr);}}
-}finally{btn.disabled=false;}
-});
-
-async function loadMaterials(){
-$("materialsStatus").textContent="Loading study material...";
-$("materialsBody").replaceChildren();
-try{
-if(!isAdmin())throw new Error("Admin login required.");
-const snap=await getDocs(collection(db,"studyMaterials"));
-if(snap.empty){$("materialsStatus").textContent="Haje koi PDF upload nahi hoi.";return;}
-$("materialsStatus").textContent="Total PDFs: "+snap.size;
-const rows=[];
-snap.forEach(d=>rows.push({id:d.id,...d.data()}));
-rows.sort((a,b)=>(b.createdAt?.seconds||0)-(a.createdAt?.seconds||0));
-rows.forEach(item=>{
-const tr=document.createElement("tr");
-[item.title||"-",item.category||"-",item.subject||"-"].forEach(value=>{
-const td=document.createElement("td");td.textContent=value;tr.appendChild(td);
-});
-const linkTd=document.createElement("td"),link=document.createElement("a");
-link.href=item.downloadURL;link.target="_blank";link.rel="noopener";link.textContent="Open PDF";
-linkTd.appendChild(link);tr.appendChild(linkTd);
-const actionTd=document.createElement("td"),del=document.createElement("button");
-del.textContent="Delete";del.className="danger";
-del.addEventListener("click",async()=>{
-if(!confirm("Ki tusi eh PDF delete karni chaunde ho?"))return;
-del.disabled=true;
-try{
-if(item.storagePath)await deleteObject(ref(storage,item.storagePath));
-await deleteDoc(doc(db,"studyMaterials",item.id));
-$("materialsStatus").textContent="PDF deleted.";
-await loadMaterials();
-}catch(err){$("materialsStatus").textContent="Delete error: "+err.message;del.disabled=false;}
-});
-actionTd.appendChild(del);tr.appendChild(actionTd);$("materialsBody").appendChild(tr);
-});
-}catch(err){$("materialsStatus").textContent="Error: "+err.message;}
+$("sectionContent").textContent="Error: "+err.message;
 }
+};
 
-// Create new user using the secondary Firebase Auth instance.
-$("addUserForm").addEventListener("submit",async e=>{
-e.preventDefault();
-const name=$("newName").value.trim(),email=$("newEmail").value.trim().toLowerCase(),password=$("newPassword").value;
-const message=$("createUserMessage"),btn=$("createUserBtn");
-message.className="muted";message.textContent="Creating user...";btn.disabled=true;
-let newUser=null;
+window.loadAdminContent=async function(){
+if(!isAdmin)return;
+const area=$("adminContentList");
+area.textContent="Loading...";
+area.replaceChildren();
 try{
-if(!isAdmin())throw new Error("Admin login required.");
-const result=await createUserWithEmailAndPassword(secondaryAuth,email,password);
-newUser=result.user;
-await setDoc(doc(db,"users",newUser.uid),{name,email,uid:newUser.uid,createdAt:serverTimestamp()});
-await signOut(secondaryAuth);$("addUserForm").reset();
-message.className="success";message.textContent="User successfully created!";
-await loadUsers();
-}catch(err){
-message.className="error";message.textContent="Error: "+err.message;
-if(newUser)message.textContent+=" Authentication account was created, but Firestore save failed. Check the users collection.";
-try{if(secondaryAuth.currentUser)await signOut(secondaryAuth);}catch(cleanupErr){console.error(cleanupErr);}
-}finally{btn.disabled=false;}
+for(const type of Object.keys(labels)){
+const snap=await getDocs(collection(db,type));
+const heading=document.createElement("h3");
+heading.textContent=labels[type]+" ("+snap.size+")";
+area.appendChild(heading);
+snap.forEach(d=>{
+const item={id:d.id,...d.data()};
+const div=makeItem(item);
+const del=document.createElement("button");
+del.className="red";
+del.textContent="Delete";
+del.onclick=async()=>{
+if(!confirm("Delete this content?"))return;
+try{
+await deleteDoc(doc(db,type,d.id));
+await loadAdminContent();
+}catch(e){alert(e.message);}
+};
+div.appendChild(del);
+area.appendChild(div);
 });
+}
+}catch(e){
+area.textContent="Error: "+e.message;
+}
+};
 
-async function loadUsers(){
-$("status").textContent="Loading users...";$("usersBody").replaceChildren();
+window.loadUsers=async function(){
+if(!isAdmin)return;
+const area=$("usersList");
+area.textContent="Loading users...";
+area.replaceChildren();
 try{
-if(!isAdmin())throw new Error("Admin login required.");
 const snap=await getDocs(collection(db,"users"));
-if(snap.empty){$("status").textContent="No users found.";return;}
-$("status").textContent="Total users: "+snap.size;
-snap.forEach(docSnap=>{
-const data=docSnap.data(),tr=document.createElement("tr");
-[data.name||"-",data.email||"-",docSnap.id].forEach(value=>{
-const td=document.createElement("td");td.textContent=value;tr.appendChild(td);
+const heading=document.createElement("p");
+heading.textContent="Total Users: "+snap.size;
+area.appendChild(heading);
+snap.forEach(d=>{
+const data=d.data();
+const div=document.createElement("div");
+div.className="item";
+const p=document.createElement("p");
+p.textContent=(data.name||"User")+" - "+(data.email||"-");
+div.appendChild(p);
+const id=document.createElement("small");
+id.textContent="UID: "+d.id;
+div.appendChild(id);
+const del=document.createElement("button");
+del.className="red";
+del.textContent="Delete User Record";
+del.onclick=async()=>{
+if(!confirm("Delete user profile record only? Auth account will remain active."))return;
+try{
+await deleteDoc(doc(db,"users",d.id));
+await loadUsers();
+}catch(e){alert(e.message);}
+};
+div.appendChild(del);
+area.appendChild(div);
 });
-const actionTd=document.createElement("td"),deleteBtn=document.createElement("button");
-deleteBtn.textContent="Delete";deleteBtn.className="danger";
-deleteBtn.addEventListener("click",async()=>{
-if(!confirm("Ki tusi eh user record delete karna chaunde ho?"))return;
-deleteBtn.disabled=true;
-try{await deleteDoc(doc(db,"users",docSnap.id));$("status").textContent="User record deleted.";await loadUsers();}
-catch(err){$("status").textContent="Delete error: "+err.message;deleteBtn.disabled=false;}
-});
-actionTd.appendChild(deleteBtn);tr.appendChild(actionTd);$("usersBody").appendChild(tr);
-});
-}catch(err){$("status").textContent="Error: "+err.message;}
+}catch(e){
+area.textContent="Error: "+e.message;
 }
+};
 </script>
 </body>
 </html>
