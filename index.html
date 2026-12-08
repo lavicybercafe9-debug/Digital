@@ -6,615 +6,111 @@
 <meta name="theme-color" content="#17449b">
 <title>LAVI DIGITAL</title>
 <style>
-:root{--b:#17449b;--bg:#f3f6fb;--ink:#172033;--muted:#667085;--line:#e5eaf2}
-*{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--ink);font:15px Arial,sans-serif}
-header{background:var(--b);color:white;padding:18px;text-align:center}
-main{max-width:1050px;margin:auto;padding:12px}
-.card{background:white;border:1px solid var(--line);border-radius:14px;padding:15px;margin:12px 0;box-shadow:0 2px 12px #0001}
-.hidden{display:none!important}
-input,textarea,select{width:100%;padding:11px;border:1px solid #ccd4df;border-radius:8px;margin:6px 0 12px;font:inherit}
-textarea{min-height:80px}
-button{background:var(--b);color:white;border:0;border-radius:8px;padding:10px 13px;margin:3px;font-weight:bold}
-button.alt{background:#e8eefb;color:var(--b)}
-button.red{background:#b42318}
-.tabs{display:flex;gap:5px;overflow:auto;padding:8px 0}
-.tabs button{white-space:nowrap;font-size:12px}
-.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
-.row>*{flex:1;min-width:130px}
-.item{border:1px solid var(--line);border-radius:9px;padding:12px;margin:9px 0}
-.muted{color:var(--muted);font-size:13px}
-.notice{padding:10px;background:#eef4ff;border-radius:8px;margin:8px 0}
-.good{background:#eaf8ee}
-.bad{background:#fff0f0}
-img.qr{display:block;width:250px;max-width:100%;margin:12px auto}
+:root{--blue:#17449b;--bg:#f3f6fb;--ink:#172033;--muted:#667085;--line:#e5eaf2}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px Arial,sans-serif}
+header{background:var(--blue);color:#fff;padding:18px;text-align:center}main{max-width:1100px;margin:auto;padding:12px}
+.card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:15px;margin:12px 0;box-shadow:0 2px 12px #0001}
+.hidden{display:none!important}input,textarea,select{width:100%;padding:11px;border:1px solid #ccd4df;border-radius:8px;margin:6px 0 12px;font:inherit}
+textarea{min-height:85px}button{background:var(--blue);color:#fff;border:0;border-radius:8px;padding:10px 13px;margin:3px;font-weight:bold;cursor:pointer}
+button.alt{background:#e8eefb;color:var(--blue)}button.red{background:#b42318}.tabs{display:flex;gap:5px;overflow:auto;padding:8px 0}
+.tabs button{white-space:nowrap;font-size:12px}.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}.row>*{flex:1;min-width:130px}
+.item{border:1px solid var(--line);border-radius:9px;padding:12px;margin:9px 0}.muted{color:var(--muted);font-size:13px}
+.notice{padding:10px;background:#eef4ff;border-radius:8px;margin:8px 0}.good{background:#eaf8ee}.bad{background:#fff0f0}
 label.opt{display:block;border:1px solid var(--line);padding:9px;border-radius:8px;margin:6px 0}
+a{color:#17449b;overflow-wrap:anywhere}.pill{display:inline-block;background:#eef4ff;padding:4px 8px;border-radius:20px;font-size:12px}
 </style>
 </head>
 <body>
-
-<header>
-<h1>LAVI DIGITAL</h1>
-<div>Study • Quiz • Jobs • Digital Services</div>
-</header>
-
+<header><h1>LAVI DIGITAL</h1><div>Study • Quiz • Jobs • Digital Services</div></header>
 <main>
 <section id="auth" class="card">
-<h2 id="authTitle">Login</h2>
-<div id="authMsg"></div>
-<input id="email" type="email" placeholder="Email">
-<input id="password" type="password" placeholder="Password (6+ characters)">
+<h2 id="authTitle">Login</h2><div id="authMsg"></div>
+<input id="email" type="email" autocomplete="email" placeholder="Email">
+<input id="password" type="password" autocomplete="current-password" placeholder="Password (6+ characters)">
 <input id="fullName" class="hidden" placeholder="Full Name">
-<button id="loginBtn">Login</button>
-<button id="signupBtn" class="alt">Create Account</button>
-<button id="forgotBtn" class="alt">Forgot Password</button>
+<div class="row"><button id="loginBtn">Login</button><button id="signupBtn" class="alt">Create Account</button><button id="forgotBtn" class="alt">Forgot Password</button></div>
 </section>
-
 <section id="app" class="hidden">
-<div class="card row">
-<div>
-<b id="welcome"></b>
-<div class="muted" id="membership"></div>
-</div>
-<button id="logout" class="red">Logout</button>
-</div>
-
+<div class="card row"><div><b id="welcome"></b><div id="membership" class="muted"></div></div><button id="logout" class="red">Logout</button></div>
 <nav class="tabs" id="nav">
-<button data-tab="home">Dashboard</button>
-<button data-tab="materials">Study Material</button>
-<button data-tab="quizzes">Quiz</button>
-<button data-tab="jobs">Jobs</button>
-<button data-tab="services">Digital Services</button>
-<button data-tab="notices">Notifications</button>
-<button data-tab="progress">Progress</button>
-<button data-tab="profile">Profile</button>
-<button data-tab="subscription">Subscription</button>
-<button data-tab="gifts">Gift Hub</button>
-<button data-tab="admin" id="adminNav" class="hidden">Admin</button>
-</nav>
-
-<div id="page" class="card"></div>
+<button data-tab="home">Dashboard</button><button data-tab="materials">Study Material</button><button data-tab="quizzes">Quiz</button><button data-tab="jobs">Jobs</button><button data-tab="services">Digital Services</button><button data-tab="notices">Notifications</button><button data-tab="progress">Progress</button><button data-tab="profile">Profile</button><button data-tab="subscription">Subscription</button><button data-tab="gifts">Gift Hub</button><button data-tab="admin" id="adminNav" class="hidden">Admin</button>
+</nav><div id="page" class="card"></div>
 </section>
 </main>
-
 <script type="module">
 import {initializeApp} from "https://www.gstatic.com/firebasejs/11.6.0/firebase-app.js";
-import {
-getAuth,createUserWithEmailAndPassword,signInWithEmailAndPassword,
-sendPasswordResetEmail,onAuthStateChanged,signOut,updateProfile
-} from "https://www.gstatic.com/firebasejs/11.6.0/firebase-auth.js";
-import {
-getFirestore,collection,addDoc,getDocs,getDoc,doc,setDoc,
-updateDoc,deleteDoc,query,where,serverTimestamp
-} from "https://www.gstatic.com/firebasejs/11.6.0/firebase-firestore.js";
-import {
-getStorage,ref,uploadBytes,getDownloadURL
-} from "https://www.gstatic.com/firebasejs/11.6.0/firebase-storage.js";
+import {getAuth,createUserWithEmailAndPassword,signInWithEmailAndPassword,sendPasswordResetEmail,onAuthStateChanged,signOut,updateProfile} from "https://www.gstatic.com/firebasejs/11.6.0/firebase-auth.js";
+import {getFirestore,collection,addDoc,getDocs,getDoc,doc,setDoc,updateDoc,deleteDoc,query,where,serverTimestamp} from "https://www.gstatic.com/firebasejs/11.6.0/firebase-firestore.js";
+import {getStorage,ref,uploadBytes,getDownloadURL} from "https://www.gstatic.com/firebasejs/11.6.0/firebase-storage.js";
 
-const cfg={
-apiKey:"AIzaSyD5Q7eTx7Y4-TLmD8mftBUdrZM4CP9VObg",
-authDomain:"lavi-digital-de5d5.firebaseapp.com",
-projectId:"lavi-digital-de5d5",
-storageBucket:"lavi-digital-de5d5.firebasestorage.app",
-messagingSenderId:"1097018519262",
-appId:"1:1097018519262:web:dbb73b40cac43a3dc51c4f",
-measurementId:"G-7ZQFZ5XSDZ"
+const firebaseConfig={
+ apiKey:"AIzaSyD5Q7eTx7Y4-TLmD8mftBUdrZM4CP9VObg",
+ authDomain:"lavi-digital-de5d5.firebaseapp.com",
+ projectId:"lavi-digital-de5d5",
+ storageBucket:"lavi-digital-de5d5.firebasestorage.app",
+ messagingSenderId:"1097018519262",
+ appId:"1:1097018519262:web:dbb73b40cac43a3dc51c4f",
+ measurementId:"G-7ZQFZ5XSDZ"
 };
-
-const ADMIN="lavicybercafe9@gmail.com";
-const UPI="lavicybercafe9-1@okicici";
-
-const app=initializeApp(cfg);
-const auth=getAuth(app);
-const db=getFirestore(app);
-const storage=getStorage(app);
-
-let user=null,admin=false,tab="home";
-let materials=[],quizzes=[],jobs=[],notices=[],services=[];
-let quizTimer=null;
-
+const ADMIN_UID="HIJpyPOkaDS40KLqDKZLSucuIUz2";
+const ADMIN_EMAIL="lavicybercafe9@gmail.com";
+const UPI_ID="lavicybercafe9-1@okicici";
+const fb=initializeApp(firebaseConfig),auth=getAuth(fb),db=getFirestore(fb),storage=getStorage(fb);
 const $=id=>document.getElementById(id);
-
-const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({
-"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
-}[c]));
-
-function safeUrl(value){
-try{
-let u=new URL(String(value||""));
-return ["https:","http:"].includes(u.protocol)?u.href:"";
-}catch(e){return "";}
-}
-
-function message(id,s,ok=false){
-$(id).innerHTML=`<div class="notice ${ok?"good":"bad"}">${esc(s)}</div>`;
-}
-
-async function all(c){
-let x=await getDocs(collection(db,c));
-return x.docs.map(d=>({id:d.id,...d.data()}));
-}
-
-async function load(){
-[materials,quizzes,jobs,notices,services]=await Promise.all([
-all("studyMaterials"),
-all("quizzes"),
-all("jobs"),
-all("notifications"),
-all("services")
-]);
-}
-
+let user=null,isAdmin=false,tab="home",adminTab="material",quizTimer=null;
+let materials=[],quizzes=[],jobs=[],notices=[],services=[],giftsList=[];
+const esc=v=>String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const safeUrl=v=>{try{const u=new URL(String(v||""));return ["https:","http:"].includes(u.protocol)?u.href:""}catch{return ""}};
+function msg(id,text,ok=false){$(id).innerHTML=`<div class="notice ${ok?"good":"bad"}">${esc(text)}</div>`}
+function errorText(e){console.error(e);return e?.message||"ਕੋਈ ਗੜਬੜ ਆ ਗਈ। ਦੁਬਾਰਾ ਕੋਸ਼ਿਸ਼ ਕਰੋ।"}
+async function getAll(c){const s=await getDocs(collection(db,c));return s.docs.map(d=>({id:d.id,...d.data()}))}
+async function loadData(){[materials,quizzes,jobs,notices,services,giftsList]=await Promise.all(["studyMaterials","quizzes","jobs","notifications","services","gifts"].map(getAll))}
 function go(t){tab=t;render()}
 window.go=go;
-
-function nav(){
-document.querySelectorAll("[data-tab]").forEach(b=>{
-b.onclick=()=>go(b.dataset.tab);
+$("loginBtn").onclick=async()=>{try{const e=$("email").value.trim(),p=$("password").value;if(!e||!p)return msg("authMsg","Email ਅਤੇ Password ਭਰੋ");await signInWithEmailAndPassword(auth,e,p)}catch(e){msg("authMsg",errorText(e))}};
+$("signupBtn").onclick=async()=>{try{const name=$("fullName").value.trim(),e=$("email").value.trim(),p=$("password").value;if(!name)return msg("authMsg","ਆਪਣਾ ਨਾਮ ਭਰੋ");if(!e||p.length<6)return msg("authMsg","ਸਹੀ Email ਅਤੇ ਘੱਟੋ-ਘੱਟ 6 ਅੱਖਰਾਂ ਦਾ Password ਭਰੋ");const c=await createUserWithEmailAndPassword(auth,e,p);await updateProfile(c.user,{displayName:name});await setDoc(doc(db,"users",c.user.uid),{uid:c.user.uid,name,email:e,role:"student",createdAt:serverTimestamp(),subscriptionStatus:"inactive"});msg("authMsg","Account ਬਣ ਗਿਆ।",true)}catch(e){msg("authMsg",errorText(e))}};
+$("forgotBtn").onclick=async()=>{try{const e=$("email").value.trim();if(!e)return msg("authMsg","ਪਹਿਲਾਂ Email ਭਰੋ");await sendPasswordResetEmail(auth,e);msg("authMsg","Password reset link ਤੁਹਾਡੀ Email ਤੇ ਭੇਜ ਦਿੱਤਾ ਹੈ।",true)}catch(e){msg("authMsg",errorText(e))}};
+$("logout").onclick=()=>signOut(auth);
+onAuthStateChanged(auth,async u=>{
+ clearInterval(quizTimer);user=u;
+ if(!u){$("auth").classList.remove("hidden");$("app").classList.add("hidden");return}
+ try{
+  isAdmin=u.uid===ADMIN_UID || u.email?.toLowerCase()===ADMIN_EMAIL.toLowerCase();
+  const ur=doc(db,"users",u.uid),us=await getDoc(ur);
+  if(!us.exists())await setDoc(ur,{uid:u.uid,name:u.displayName||"",email:u.email||"",role:isAdmin?"admin":"student",createdAt:serverTimestamp(),subscriptionStatus:"inactive"});
+  $("auth").classList.add("hidden");$("app").classList.remove("hidden");$("welcome").textContent="ਸਤਿ ਸ੍ਰੀ ਅਕਾਲ, "+(u.displayName||u.email);
+  $("adminNav").classList.toggle("hidden",!isAdmin);
+  await loadData();await updateMembership();nav();go("home");
+ }catch(e){$("auth").classList.remove("hidden");$("app").classList.add("hidden");msg("authMsg","App data load ਨਹੀਂ ਹੋਇਆ: "+errorText(e))}
 });
-}
-
+function nav(){document.querySelectorAll("[data-tab]").forEach(b=>b.onclick=()=>go(b.dataset.tab))}
+async function updateMembership(){try{const d=(await getDoc(doc(db,"users",user.uid))).data()||{};const active=d.subscriptionStatus==="active"&&d.subscriptionExpiry?.toDate&&d.subscriptionExpiry.toDate()>new Date();$("membership").textContent=active?"Subscription: Active till "+d.subscriptionExpiry.toDate().toLocaleDateString():"Subscription: Inactive / Expired"}catch{$("membership").textContent="Subscription details unavailable"}}
 function render(){
-const p=$("page");
-clearInterval(quizTimer);
-
-if(tab==="home"){
-p.innerHTML=`
-<h2>Student Dashboard</h2>
-<div class="row">
-<div class="item">Study Materials: <b>${materials.length}</b></div>
-<div class="item">Quizzes: <b>${quizzes.length}</b></div>
-<div class="item">Jobs: <b>${jobs.length}</b></div>
-<div class="item">Digital Services: <b>${services.length}</b></div>
-</div>
-<p>ਜੀ ਆਇਆਂ ਨੂੰ LAVI DIGITAL ਵਿੱਚ।</p>`;
+ clearInterval(quizTimer);const p=$("page");
+ if(tab==="home")p.innerHTML=`<h2>Student Dashboard</h2><div class="row"><div class="item">Study Materials: <b>${materials.length}</b></div><div class="item">Quizzes: <b>${quizzes.length}</b></div><div class="item">Jobs: <b>${jobs.length}</b></div><div class="item">Digital Services: <b>${services.length}</b></div></div><p>ਜੀ ਆਇਆਂ ਨੂੰ LAVI DIGITAL ਵਿੱਚ।</p>`;
+ if(tab==="materials"){p.innerHTML=`<h2>Study Materials</h2><input id="matSearch" placeholder="Search material"><div id="matList"></div>`;drawMaterials();$("matSearch").oninput=drawMaterials}
+ if(tab==="quizzes"){p.innerHTML=`<h2>Quiz Practice</h2><div id="quizList"></div>`;drawQuizzes()}
+ if(tab==="jobs")p.innerHTML=`<h2>Latest Jobs</h2>${jobs.map(x=>{let l=safeUrl(x.link);return `<div class="item"><b>${esc(x.title)}</b><p>${esc(x.organization||"")} • ${esc(x.location||"")}</p><p>${esc(x.description||"")}</p>${l?`<a target="_blank" rel="noopener" href="${esc(l)}">Apply / Details</a>`:""}</div>`}).join("")||"No jobs yet."}`;
+ if(tab==="services")p.innerHTML=`<h2>Digital Services</h2>${services.map(x=>{let l=safeUrl(x.link);return `<div class="item"><b>${esc(x.title||x.name||"Service")}</b><p>${esc(x.description||"")}</p>${x.price?`<p><b>Fee:</b> ${esc(x.price)}</p>`:""}${l?`<a target="_blank" rel="noopener" href="${esc(l)}">Open Service</a>`:""}</div>`}).join("")||`<div class="item"><b>Online Forms</b><p>Online Form Filling Services</p></div><div class="item"><b>Printing / Photocopy</b><p>Print ਅਤੇ Photocopy</p></div><div class="item"><b>Scanning & Lamination</b><p>Document Services</p></div><div class="item"><b>Cyber Cafe / Internet</b><p>Internet ਅਤੇ Online Work Services</p></div>`}`;
+ if(tab==="notices")p.innerHTML=`<h2>Notifications</h2>${notices.map(x=>`<div class="item"><b>${esc(x.title)}</b><p>${esc(x.message)}</p></div>`).join("")||"No notifications."}`;
+ if(tab==="progress")progress();if(tab==="profile")profile();if(tab==="subscription")subscription();if(tab==="gifts")renderGifts();if(tab==="admin"&&isAdmin)adminPage();
 }
-
-if(tab==="materials"){
-p.innerHTML=`<h2>Study Materials</h2>
-<input id="matSearch" placeholder="Search material">
-<div id="matList"></div>`;
+function drawMaterials(){const q=($("matSearch")?.value||"").toLowerCase();$("matList").innerHTML=materials.filter(x=>(String(x.title||"")+" "+String(x.subject||"")+" "+String(x.category||"")).toLowerCase().includes(q)).map(x=>{let l=safeUrl(x.url);return `<div class="item"><b>${esc(x.title)}</b><p>${esc(x.subject||"")} • ${esc(x.category||"")}</p><p>${esc(x.description||"")}</p>${l?`<a target="_blank" rel="noopener" href="${esc(l)}">Open / Download</a>`:""}</div>`}).join("")||"No material found."}
+function drawQuizzes(){$("quizList").innerHTML=quizzes.map(q=>`<div class="item row"><div><b>${esc(q.title)}</b><div class="muted">${q.questions?.length||0} questions • ${q.minutes||10} min</div></div><button data-start="${esc(q.id)}">Start</button></div>`).join("")||"No quizzes yet.";document.querySelectorAll("[data-start]").forEach(b=>b.onclick=()=>startQuiz(b.dataset.start))}
+async function startQuiz(id){
+ const q=quizzes.find(x=>x.id===id);if(!q||!Array.isArray(q.questions)||!q.questions.length)return alert("Quiz questions not available");
+ let i=0,answers={},seconds=(Number(q.minutes)||10)*60,finished=false;const p=$("page");
+ function save(){const v=document.querySelector('input[name="ans"]:checked');if(v)answers[i]=Number(v.value)}
+ function draw(){const z=q.questions[i];p.innerHTML=`<div class="row"><b>${esc(q.title)}</b><b id="clock">${Math.floor(seconds/60)}:${String(seconds%60).padStart(2,"0")}</b></div><p>Question ${i+1}/${q.questions.length}</p><div class="item"><h3>${esc(z.question)}</h3>${(z.options||[]).map((o,j)=>`<label class="opt"><input type="radio" name="ans" value="${j}" ${answers[i]===j?"checked":""}> ${esc(o)}</label>`).join("")}</div><button id="prev" class="alt">Previous</button><button id="next">${i===q.questions.length-1?"Submit":"Next"}</button>`;$("prev").onclick=()=>{save();i=Math.max(0,i-1);draw()};$("next").onclick=()=>{save();if(i<q.questions.length-1){i++;draw()}else finish()}}
+ async function finish(){if(finished)return;finished=true;clearInterval(quizTimer);let right=0,wrong=0;q.questions.forEach((z,j)=>{if(answers[j]===Number(z.answer))right++;else if(answers[j]!==undefined)wrong++});const score=Math.max(0,right-wrong*(Number(q.negativeMark)||0));try{await addDoc(collection(db,"quizResults"),{uid:user.uid,quizId:id,quizTitle:q.title,right,wrong,score,total:q.questions.length,createdAt:serverTimestamp()})}catch(e){alert("Result save ਨਹੀਂ ਹੋਇਆ: "+errorText(e))}p.innerHTML=`<h2>Quiz Result</h2><h1>${score} / ${q.questions.length}</h1><p>Correct: ${right} • Wrong: ${wrong}</p><button id="progressBtn">View Progress</button>`;$("progressBtn").onclick=()=>go("progress")}
+ draw();quizTimer=setInterval(()=>{if(finished)return;seconds--;const c=$("clock");if(c)c.textContent=`${Math.floor(seconds/60)}:${String(seconds%60).padStart(2,"0")}`;if(seconds<=0)finish()},1000)
 }
-
-if(tab==="quizzes"){
-p.innerHTML=`<h2>Quiz Practice</h2><div id="quizList"></div>`;
-}
-
-if(tab==="jobs"){
-p.innerHTML=`<h2>Latest Jobs</h2>
-${jobs.map(x=>{
-let link=safeUrl(x.link);
-return `<div class="item">
-<b>${esc(x.title)}</b>
-<p>${esc(x.organization||"")} • ${esc(x.location||"")}</p>
-<p>${esc(x.description||"")}</p>
-${link?`<a target="_blank" rel="noopener" href="${esc(link)}">Apply / Details</a>`:""}
-</div>`;
-}).join("")||"No jobs yet."}`;
-}
-
-if(tab==="services"){
-p.innerHTML=`<h2>Digital Services</h2>
-<p>ਸਾਡੀਆਂ Digital Services:</p>
-${services.map(x=>{
-let link=safeUrl(x.link);
-return `<div class="item">
-<b>${esc(x.title||x.name||"Service")}</b>
-<p>${esc(x.description||"")}</p>
-${x.price?`<p><b>Fee:</b> ${esc(x.price)}</p>`:""}
-${link?`<a target="_blank" rel="noopener" href="${esc(link)}">Open Service</a>`:""}
-</div>`;
-}).join("")||`
-<div class="item"><b>Online Forms</b><p>Online Form Filling Services</p></div>
-<div class="item"><b>Printing / Photocopy</b><p>Print ਅਤੇ Photocopy Services</p></div>
-<div class="item"><b>Scanning</b><p>Document Scanning Services</p></div>
-<div class="item"><b>Lamination</b><p>Document Lamination Services</p></div>
-<div class="item"><b>Cyber Cafe / Internet</b><p>Internet ਅਤੇ Online Work Services</p></div>
-<p class="muted">ਹੋਰ Services ਜਲਦੀ ਜੋੜੀਆਂ ਜਾਣਗੀਆਂ।</p>`}`;
-}
-
-if(tab==="notices"){
-p.innerHTML=`<h2>Notifications</h2>
-${notices.map(x=>`<div class="item">
-<b>${esc(x.title)}</b><p>${esc(x.message)}</p>
-</div>`).join("")||"No notifications."}`;
-}
-
-if(tab==="progress")progress();
-if(tab==="profile")profile();
-if(tab==="subscription")subscription();
-if(tab==="gifts")gifts();
-if(tab==="admin"&&admin)adminPage();
-
-if(tab==="materials"){
-drawMaterials();
-$("matSearch").oninput=drawMaterials;
-}
-if(tab==="quizzes")drawQuizzes();
-}
-
-function drawMaterials(){
-let q=($("matSearch")?.value||"").toLowerCase();
-$("matList").innerHTML=materials.filter(x=>
-(x.title+" "+x.subject+" "+x.category).toLowerCase().includes(q)
-).map(x=>{
-let link=safeUrl(x.url);
-return `<div class="item">
-<b>${esc(x.title)}</b>
-<p>${esc(x.subject||"")} • ${esc(x.category||"")}</p>
-<p>${esc(x.description||"")}</p>
-${link?`<a target="_blank" rel="noopener" href="${esc(link)}">Open / Download</a>`:""}
-</div>`;
-}).join("")||"No material found.";
-}
-
-function drawQuizzes(){
-$("quizList").innerHTML=quizzes.map(q=>`
-<div class="item row">
-<div>
-<b>${esc(q.title)}</b>
-<div class="muted">${q.questions?.length||0} questions • ${q.minutes||10} min</div>
-</div>
-<button onclick="startQuiz('${q.id}')">Start</button>
-</div>`).join("")||"No quizzes yet.";
-}
-
-window.startQuiz=async id=>{
-let q=quizzes.find(x=>x.id===id);
-if(!q||!Array.isArray(q.questions)||!q.questions.length)return alert("Quiz questions not available");
-
-let i=0,answers={},seconds=(Number(q.minutes)||10)*60;
-const p=$("page");
-
-function draw(){
-let z=q.questions[i];
-p.innerHTML=`<div class="row">
-<b>${esc(q.title)}</b>
-<b id="clock">${Math.floor(seconds/60)}:${String(seconds%60).padStart(2,"0")}</b>
-</div>
-<p>Question ${i+1}/${q.questions.length}</p>
-<div class="item">
-<h3>${esc(z.question)}</h3>
-${z.options.map((o,j)=>`
-<label class="opt">
-<input type="radio" name="ans" value="${j}" ${answers[i]===j?"checked":""}>
-${esc(o)}
-</label>`).join("")}
-</div>
-<button id="prev" class="alt">Previous</button>
-<button id="next">${i===q.questions.length-1?"Submit":"Next"}</button>`;
-
-$("prev").onclick=()=>{
-save();i=Math.max(0,i-1);draw();
-};
-$("next").onclick=()=>{
-save();
-if(i<q.questions.length-1){i++;draw()}
-else finish();
-};
-}
-
-function save(){
-let v=document.querySelector('input[name=ans]:checked');
-if(v)answers[i]=+v.value;
-}
-
-let finished=false;
-async function finish(){
-if(finished)return;
-finished=true;
-clearInterval(quizTimer);
-
-let right=0,wrong=0;
-q.questions.forEach((z,j)=>{
-if(answers[j]===Number(z.answer))right++;
-else if(answers[j]!==undefined)wrong++;
-});
-
-let neg=Number(q.negativeMark)||0;
-let score=Math.max(0,right-wrong*neg);
-
-await addDoc(collection(db,"quizResults"),{
-uid:user.uid,quizId:id,quizTitle:q.title,
-right,wrong,score,total:q.questions.length,
-createdAt:serverTimestamp()
-});
-
-p.innerHTML=`<h2>Quiz Result</h2>
-<h1>${score} / ${q.questions.length}</h1>
-<p>Correct: ${right} • Wrong: ${wrong} • Negative mark: ${neg}</p>
-<button onclick="go('progress')">View Progress</button>`;
-}
-
-draw();
-quizTimer=setInterval(()=>{
-if(finished)return;
-seconds--;
-let c=$("clock");
-if(c)c.textContent=`${Math.floor(seconds/60)}:${String(seconds%60).padStart(2,"0")}`;
-if(seconds<=0)finish();
-},1000);
-};
-
-async function progress(){
-let s=await getDocs(query(collection(db,"quizResults"),where("uid","==",user.uid)));
-let a=s.docs.map(d=>d.data());
-
-$("page").innerHTML=`<h2>My Progress Report</h2>
-<p>Total attempts: <b>${a.length}</b></p>
-${a.map(x=>`<div class="item">
-${esc(x.quizTitle)} — ${x.score}/${x.total}
-<span class="muted">Correct ${x.right}, Wrong ${x.wrong}</span>
-</div>`).join("")||"No quiz attempts yet."}`;
-}
-
-async function profile(){
-let d=(await getDoc(doc(db,"users",user.uid))).data()||{};
-
-$("page").innerHTML=`<h2>My Profile</h2>
-${d.photoURL?`<img src="${esc(d.photoURL)}" width="90" style="border-radius:50%">`:""}
-<p>Name: ${esc(d.name||user.displayName||"")}</p>
-<p>Email: ${esc(user.email)}</p>
-<label>Change profile photo</label>
-<input id="photo" type="file" accept="image/*">
-<button id="uploadPhoto">Upload Photo</button>`;
-
-$("uploadPhoto").onclick=async()=>{
-try{
-let f=$("photo").files[0];
-if(!f)return alert("Photo select karo");
-let r=ref(storage,`profilePhotos/${user.uid}/${Date.now()}_${f.name}`);
-await uploadBytes(r,f);
-let url=await getDownloadURL(r);
-await updateDoc(doc(db,"users",user.uid),{photoURL:url});
-alert("Photo updated");
-profile();
-}catch(e){alert(e.message)}
-};
-}
-
-function subscription(){
-$("page").innerHTML=`<h2>Subscription Plans</h2>
-<div class="item">Monthly — <b>₹199</b> (30 days)
-<button onclick="choosePlan('Monthly',199,30)">Select</button></div>
-<div class="item">3 Months — <b>₹499</b> (90 days)
-<button onclick="choosePlan('3 Months',499,90)">Select</button></div>
-<div class="item">Yearly — <b>₹1,499</b> (365 days)
-<button onclick="choosePlan('Yearly',1499,365)">Select</button></div>
-<div id="payBox"></div><div id="myPayments"></div>`;
-
-getDocs(query(collection(db,"paymentRequests"),where("uid","==",user.uid))).then(s=>{
-$("myPayments").innerHTML="<h3>My Payment Requests</h3>"+
-s.docs.map(d=>{
-let x=d.data();
-return `<div class="item">${esc(x.plan)} • ₹${x.amount} • ${esc(x.status||"Pending")}</div>`;
-}).join("");
-}).catch(e=>console.error(e));
-}
-
-window.choosePlan=(plan,amount,days)=>{
-$("payBox").innerHTML=`<div class="item">
-<h3>${plan} — ₹${amount}</h3>
-<img class="qr" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAS0AAAEtAQAAAAB1mAtDAAAC6UlEQVR4nO2aQW7jOhBEX1sGOMAsmN0s6Rv8I9A5SY4i+mbSEeYG8g2YxQckgFH9BaV8z24GyMQGGG1kQ7VoNlrVXdUy8RvXcvgdFHzBvmAtwBYzMzsCo8m+vdr5cmD7Z2Zmd4zt82FIs5e0dsrEZAWgXzvlepOUpPmRj/AXYFczWJ7CRW9O0nDpyhI0AIvZ+b6xfTYMafYTrN0MoAJh6Nf6bO1miG1VyPH/n/7ny7OO+PFEKt9nuNw5tjtzyOw1IElTTGunHAZa5BCkGYBu9lNM66+3d8gjH+HDYU6SVACwAuGSugKMMkmS7hjb58N2UqVTBsBpAirFrgBRTVUI0kwYamkoAQSJTjlIVlwOai8hXrql0SkmOklDr0Jl2uYSMmAFP0VtPYdOmqJotMv4KQogDJiUw06x/Qp+amwwQ7oVMXsTxklKVlxujVSPgJ9OZzkB6ODyP1N9NGp9w2s0PfYR/kaF1AGEKHCZKCvsvTg0xiEVFpPcDFy0ydxO11NMgB+tucFsqxBXh1KnKSYVvCQVJw19UxWyTao9sDcb6E3KW8+hMS2zdxkVl4lpxam+MprAJLU2mB1gCbpIR/w0ChY7gcpiJ3od23PMjuCupykeyvHpJ9D9+2M89bx5XV/Mlu/5KT7fK7a7TqorLoeBSqraDMXqNbf1ylAtj6Q6eViVeu+qTjk0xiHVMYui+slW3KZ2M+89p72EBKWq6lK1RaTdCFFuMSFew76G4Bc/5N15bi0h086tae2qH1LHtM01ajIha9Vx6y7nNod1hzzyET4c5qp9uoRp1AG4msy++WqVbWP9gx/hY2Hb9t/l6/liiz0FmWnmekZHILa6/a/NpkqaTcvUDtSWY3az7PaS6mAmq7uJerXVdm+W3a9GL3Pz9eVZ5gQy8JnLvWK7N8xPYGWx0yjTq53G6gmM6QFi+zzYzRdE0sDuh1TXHaA1T/Vm+w8xgcth6HeBU8umqYTY13eqX7Av2J/A/gPUyprx+YEHvwAAAABJRU5ErkJggg==">
-<p>UPI ID: <b>${UPI}</b></p>
-<a href="upi://pay?pa=${encodeURIComponent(UPI)}&pn=Lavi%20Cyber%20Cafe&am=${amount}&cu=INR&tn=${encodeURIComponent(plan)}">Open UPI App</a>
-<label>UTR / Transaction ID</label>
-<input id="utr" placeholder="Enter 12 digit UTR">
-<button id="sendUTR">Submit Payment Details</button>
-</div>`;
-
-$("sendUTR").onclick=async()=>{
-try{
-let utr=$("utr").value.trim();
-if(utr.length<6)return alert("Valid UTR enter karo");
-
-await addDoc(collection(db,"paymentRequests"),{
-uid:user.uid,email:user.email,plan,amount,days,
-utr,status:"Pending",createdAt:serverTimestamp()
-});
-
-alert("Request submitted. Admin will verify payment.");
-subscription();
-}catch(e){alert(e.message)}
-};
-};
-
-function gifts(){
-$("page").innerHTML=`<h2>Gift Hub 🎁</h2>
-<p>Admin ਵੱਲੋਂ ਦਿੱਤੇ Gifts ਅਤੇ Offers ਇੱਥੇ ਦਿਖਣਗੇ।</p>
-<div id="giftList">Loading...</div>`;
-
-all("gifts").then(a=>{
-$("giftList").innerHTML=a.map(x=>`
-<div class="item">
-<b>${esc(x.title)}</b>
-<p>${esc(x.description||"")}</p>
-</div>`).join("")||"No gifts available.";
-}).catch(e=>{$("giftList").textContent=e.message});
-}
-
-function adminPage(){
-$("page").innerHTML=`<h2>Admin Panel</h2>
-<div class="tabs">
-<button data-a="material">Add/Edit Material</button>
-<button data-a="quiz">Create Quiz</button>
-<button data-a="job">Add Job</button>
-<button data-a="notice">Notification</button>
-<button data-a="users">Users</button>
-<button data-a="payments">Payments</button>
-<button data-a="gifts">Gift Hub</button>
-<button data-a="services">Digital Services</button>
-</div>
-<div id="adminWork"></div>`;
-
-document.querySelectorAll("[data-a]").forEach(b=>{
-b.onclick=()=>adminSection(b.dataset.a);
-});
-adminSection("material");
-}
-
-function adminSection(t){
-let w=$("adminWork");
-
-if(t==="material"){
-w.innerHTML=`<h3>Study Material</h3>
-<input id="mt" placeholder="Title">
-<input id="ms" placeholder="Subject">
-<input id="mc" placeholder="Category">
-<textarea id="md" placeholder="Description"></textarea>
-<input id="mu" placeholder="PDF URL (or upload below)">
-<input id="mf" type="file" accept="application/pdf">
-<button id="saveM">Save Material</button>
-<div id="adminMaterials"></div>`;
-
-all("studyMaterials").then(a=>{
-$("adminMaterials").innerHTML=a.map(x=>`
-<div class="item">${esc(x.title)}
-<button onclick="editMaterial('${x.id}')">Edit</button>
-<button class="red" onclick="delDoc('studyMaterials','${x.id}')">Delete</button>
-</div>`).join("");
-});
-
-$("saveM").onclick=async()=>{
-try{
-let url=$("mu").value.trim(),f=$("mf").files[0];
-if(f){
-let r=ref(storage,`materials/${Date.now()}_${f.name}`);
-await uploadBytes(r,f);
-url=await getDownloadURL(r);
-}
-if(!url||!$("mt").value.trim())return alert("Title and PDF URL/file required");
-
-await addDoc(collection(db,"studyMaterials"),{
-title:$("mt").value,subject:$("ms").value,
-category:$("mc").value,description:$("md").value,
-url,createdAt:serverTimestamp()
-});
-alert("Saved");
-await load();
-adminSection("material");
-}catch(e){alert(e.message)}
-};
-}
-
-if(t==="quiz"){
-w.innerHTML=`<h3>Create Quiz</h3>
-<input id="qt" placeholder="Quiz title">
-<input id="qm" type="number" value="10" placeholder="Time in minutes">
-<input id="qn" type="number" step="0.25" value="0" placeholder="Negative marks per wrong answer">
-<textarea id="qj" style="min-height:220px">[{"question":"Punjab di rajdhani?","options":["Amritsar","Chandigarh","Ludhiana","Patiala"],"answer":1}]</textarea>
-<button id="saveQ">Publish Quiz</button>`;
-
-$("saveQ").onclick=async()=>{
-try{
-let questions=JSON.parse($("qj").value);
-if(!questions.length)throw Error("No questions");
-
-await addDoc(collection(db,"quizzes"),{
-title:$("qt").value,minutes:+$("qm").value||10,
-negativeMark:+$("qn").value||0,
-questions,createdAt:serverTimestamp()
-});
-alert("Quiz published");
-await load();
-go("admin");
-}catch(e){alert(e.message)}
-};
-}
-
-if(t==="job"){
-w.innerHTML=`<h3>Add Job</h3>
-<input id="jt" placeholder="Job title">
-<input id="jo" placeholder="Organization">
-<input id="jl" placeholder="Location">
-<textarea id="jd" placeholder="Details"></textarea>
-<input id="ju" placeholder="Apply URL">
-<button id="saveJ">Publish</button>`;
-
-$("saveJ").onclick=async()=>{
-try{
-await addDoc(collection(db,"jobs"),{
-title:$("jt").value,organization:$("jo").value,
-location:$("jl").value,description:$("jd").value,
-link:$("ju").value,createdAt:serverTimestamp()
-});
-alert("Job published");
-await load();
-adminSection("job");
-}catch(e){alert(e.message)}
-};
-}
-
-if(t==="notice"){
-w.innerHTML=`<h3>Notification</h3>
-<input id="nt" placeholder="Title">
-<textarea id="nm" placeholder="Message"></textarea>
-<button id="saveN">Publish</button>`;
-
-$("saveN").onclick=async()=>{
-try{
-await addDoc(collection(db,"notifications"),{
-title:$("nt").value,message:$("nm").value,
-createdAt:serverTimestamp()
-});
-alert("Published");
-await load();
-adminSection("notice");
-}catch(e){alert(e.message)}
-};
-}
-
-if(t==="gifts"){
-w.innerHTML=`<h3>Add Gift / Offer</h3>
-<input id="gt" placeholder="Title">
-<textarea id="gd" placeholder="Description"></textarea>
-<button id="saveG">Publish Gift</button>`;
-
-$("saveG").onclick=async()=>{
-try{
-await addDoc(collection(db,"gifts"),{
-title:$("gt").value,description:$("gd").value,
-createdAt:serverTimestamp()
-});
-alert("Gift added");
-adminSection("gifts");
-}catch(e){alert(e.message)}
-};
-}
-
-if(t==="services"){
-w.innerHTML=`<h3>Digital Services Management</h3>
-<p class="muted">ਨਵੀਂ Service ਦਾ ਨਾਮ, ਜਾਣਕਾਰੀ, ਫੀਸ ਅਤੇ Link ਭਰੋ।</p>
-<input id="st" placeholder="Service Title">
-<textarea id="sd" placeholder="Service Description"></textarea>
-<input id="sp" placeholder="Fee / Price (optional)">
-<input id="sl" placeholder="Service Link (optional)">
-<button id="saveS">Publish Service</button>
-<button id="cancelS" class="alt hidden">Cancel Edit</button>
-<div id="adminServices">Loading services...</div>`;
-
-let editId=null;
-
-async function showServices(){
-let a=await all("services");
-$("adminServices").innerHTML=a.map(x=>`
-<div class="item">
-<b>${esc(x.title||x.name||"Service")}</b>
-<p>${esc(x.description||"")}</p>
-<p>Fee: ${esc(x.price||"Not specified")}</p>
-<button onclick="editService('${x.id}')">Edit</button>
-<button class="red" onclick="delService('${x.id}')">Delete</button>
-</div>`).join("")||"No services added yet.";
-}
-
-window.editService=async id=>{
-try{
-let d=(await getDoc(doc(db,"services",id))).data();
-if(!d)return;
-editId=id;
-$("st").value=d.title||"";
-$("sd").value=d.description||"";
-$("sp").value=d.price||"";
-$("sl").value=d.link||"";
-$("saveS").textContent="Update Service";
-$("cancelS").classList.remove(
+async function progress(){try{const s=await getDocs(query(collection(db,"quizResults"),where("uid","==",user.uid)));const a=s.docs.map(d=>d.data());$("page").innerHTML=`<h2>My Progress Report</h2><p>Total attempts: <b>${a.length}</b></p>${a.map(x=>`<div class="item">${esc(x.quizTitle)} — ${x.score}/${x.total}<div class="muted">Correct ${x.right}, Wrong ${x.wrong}</div></div>`).join("")||"No quiz attempts yet."}`}catch(e){$("page").innerHTML=`<h2>Progress</h2><div class="notice bad">${esc(errorText(e))}</div>`}}
+async function profile(){try{const d=(await getDoc(doc(db,"users",user.uid))).data()||{};$("page").innerHTML=`<h2>My Profile</h2>${d.photoURL?`<img src="${esc(d.photoURL)}" width="90" style="border-radius:50%">`:""}<p>Name: ${esc(d.name||user.displayName||"")}</p><p>Email: ${esc(user.email)}</p><label>Change profile photo</label><input id="photo" type="file" accept="image/*"><button id="uploadPhoto">Upload Photo</button>`;$("uploadPhoto").onclick=async()=>{try{const f=$("photo").files[0];if(!f)return alert("Photo select ਕਰੋ");const r=ref(storage,`profilePhotos/${user.uid}/${Date.now()}_${f.name}`);await uploadBytes(r,f);const url=await getDownloadURL(r);await updateDoc(doc(db,"users",user.uid),{photoURL:url});alert("Photo updated");profile()}catch(e){alert(errorText(e))}}}catch(e){$("page").textContent=errorText(e)}}
+function subscription(){$("page").innerHTML=`<h2>Subscription Plans</h2><div class="item">Monthly — <b>₹199</b> (30 days) <button data-plan="Monthly" data-amount="199" data-days="30">Select</button></div><div class="item">3 Months — <b>₹499</b> (90 days) <button data-plan="3 Months" data-amount="499" data-days="90">Select</button></div><div class="item">Yearly — <b>₹1,499</b> (365 days) <button data-plan="Yearly" data-amount="1499" data-days="365">Select</button></div><div id="payBox"></div><div id="myPayments"></div>`;document.querySelectorAll("[data-plan]").forEach(b=>b.onclick=()=>choosePlan(b.dataset.plan,+b.dataset.amount,+b.dataset.days));getDocs(query(collection(db,"paymentRequests"),where("uid","==",user.uid))).then(s=>{$("myPayments").innerHTML="<h3>My Payment Requests</h3>"+s.docs.map(d=>{const x=d.data();return `<div class="item">${esc(x.plan)} • ₹${esc(x.amount)} • <span class="pill">${esc(x.status||"Pending")}</span></div>`}).join("")}).catch(e=>console.error(e))}
+function choosePlan(plan,amount,days){$("payBox").innerHTML=`<div class="item"><h3>${esc(plan)} — ₹${amount}</h3><img alt="UPI payment QR" style="display:block;width:230px;max-width:100%;margin:12px auto" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAcIAAAHCAQAAAABUY/ToAAADjElEQVR4nO2cXYrjOhCFT40MebShF9BLkXc2zJJmB/ZSsoAL8mNA4dwHqWQ5aRhobkgy99SDsRN9WIKi/lSWEd+T9cc3QUCkSJEiRYoUKfL1SKsyAOsEALgasA0wmwCbAdi8+aj5ybMV+ZJkJEmm+qPZFGg2XY08D8BqZgACSZJH8hmzFfmS5Fbti/1MAJdtAMkMs8+LITKDC4Biqp4/W5GvTW5m9pO5uDHyfCJWG2DzA98p8i8ktwGI5wE2jxfrPdgD3ynyTUl3TSMBbH63TgHEFrJh+yDWuY7qNem91inycWTVodUAAAHA9pEtpg9Y/F3HWEwf2Uqu9l+8U+TfRRYd6uzL+nkxrFMAMGYQyADGi/Fohd5tnSIfR6IEOzEBKNl7AhBTaKl+IBcA3SNJcnmvdYp8HIkuYI7MqBqSAGAkufjFE3zpkMhbcTsU3FONJKpFCuUOkbmUIfc76ZDIJm54AksAtABNX9jcWGAxQdUiSYdEdlI9U3uOKbiWjCTJ7OMSgGqWpEMiO+kCoLJpxgxgzLdD3EopHhJ5K1UjPAryiCejRkZj1bDq1RQPibyTPS+rijT2dqiGRwkAPB6SHRJ5FI+HvAzUvFVN5psxWhBqHUl2SORBdh2qbiyhXEquVqqNHiORrYQkHRLp0gXMe0Fo/7fWGDPKRfGQyDvZ98taKJRA4DoQuA4GDNnieQCAQMP4zzNnK/J1STMbSlM1YmqPE0DyYrXH2nuKnj5bka9Fdr7skMy33Vc2J+dVbMVDIr8guWwnApsZl82sdFGXyGg7le58xPOpBEo2P3m2Il+RtHn0ymKpBW0n2jxeDBhrT/5N4eg91ynyEeSxTo2+ILRvkKGVhrRfJvJeaj2xRDzHOvVek/bdV0/wpUMiO+lr0vAWj7oPG7yTqATWjsgOiTxIp0O9qjSX5d1otYlIdkjknbgO+b591wHbTNDSRnfdRe+1TpGPI71/yKW2MKbDhsfxD9khkV+Q+7kf/DVdjct4sa4df69TA1ed+yHySzKyJvM2I5QP7KvSlB0Os5KrrZ8690PkrXhuDw920rFNqERGd4R8mcgmtzoEwMtALSiKKbgijfquQ+SfyUCbgXL0ULFDv7pDiNpH9y8yW5FPJ2/P/SC2yQhcQWwDDBgyYgINAKzdvds6RT6O7L+VrttibW/MPwYq4xbU3+TLRB7EdMa5SJEiRYoUKfJ/Tv4Lv4FSsDUKJYcAAAAASUVORK5CYII="><p>UPI ID: <b>${UPI_ID}</b></p><a href="upi://pay?pa=${encodeURIComponent(UPI_ID)}&pn=Lavi%20Cyber%20Cafe&am=${amount}&cu=INR&tn=${encodeURIComponent(plan)}">Open UPI App to Pay</a><p class="muted">Payment ਕਰਨ ਤੋਂ ਬਾਅਦ UTR/Transaction ID ਭਰੋ। Admin payment verify ਕਰਕੇ subscription activate ਕਰੇਗਾ।</p><label>UTR / Transaction ID</label><input id="utr" placeholder="Enter transaction ID"><button id="sendUTR">Submit Payment Details</button></div>`;$("sendUTR").onclick=async()=>{try{const utr=$("utr").value.trim();if(utr.length<6)return alert("Valid UTR enter ਕਰੋ");await addDoc(collection(db,"paymentRequests"),{uid:user.uid,email:user.email,plan,amount,days,utr,status:"Pending",createdAt:serverTimestamp()});alert("Request submitted. Admin payment verify ਕਰੇਗਾ।");subscription()}catch(e){alert(errorText(e))}}}
+async function renderGifts(){$("page").innerHTML=`<h2>Gift Hub 🎁</h2>${giftsList.map(x=>`<div class="item"><b>${esc(x.title)}</b><p>${esc(x.description||"")}</p></div>`).join("")||"No gifts available."}`}
+function adminPage(){$("page").innerHTML=`<h2>Admin Panel</h2><div class="tabs"><button data-admin="material">Materials</button><button data-admin="quiz">Quiz</button><button data-admin="job">Jobs</button><button data-admin="notice">Notifications</button><button data-admin="services">Digital Services</button><button data-admin="users">Users</button><button data-admin="payments">Payments</button><button data-admin="gifts">Gift Hub</button></div><div id="adminWork"></div>`;document.querySelectorAll("[data-admin]").forEach(b=>b.onclick=()=>adminSection(b.dataset.admin));adminSection("material")}
+async function adminSection(t){adminTab=t;const w=$("adminWork");try{
+ if(t==="material"){w.innerHTML=`<h3>Add Study Material</h3><input id="mt" placeholder="Title"><input id="ms" placeholder="Subject"><input id="mc" placeholder="Category"><textarea id="md" placeholder="Description"></textarea><input id="mu" placeholder="PDF URL"><input id="mf" type="file" accept="application/pdf"><button id="saveM">Publish Material</button><div id="adminList"></div>`;const a=await getAll("studyMaterials");$("adminList").innerHTML=a.map(x=>`<div class="item">${esc(x.title)} <button data-del="studyMaterials" data-id="${esc(x.id)}" class="red">Delete</button></div>`).join("");$("saveM").onclick=async()=>{try{let url=$("mu").value.trim(),f=$("mf").files[0];if(f){const r=ref(storage,`materials/${Date.now()}_${f.name}`);await uploadBytes(r,f);url=await getDownloadURL(r)}if(!$("mt").value.trim()||!url)return alert("Title ਅਤੇ PDF URL/File ਲਾਜ਼ਮੀ ਹਨ");await addDoc(collection(db,"studyMaterials"),{title:$("mt").value,subject:$("ms").value,category:$("mc").value,description:$("md").value,url,createdAt:serverTimestamp()});await loadData();adminSection("material")}catch(e){alert(errorText(e))}}}
+ if(t==="quiz"){w.innerHTML=`<h3>Create Quiz</h3><input id="qt" placeholder="Quiz title"><input id="qm" type="number" value="10" placeholder="Minutes"><input id="qn" type="number" step=".25" value="0" placeholder="Negative marks"><textarea id="qj" style="min-height:220px">[{"question":"Punjab di rajdhani?","options":["Amritsar","Chandigarh","Ludhiana","Patiala"],"answer":1}]</textarea><button id="saveQ">Publish Quiz</button><div id="adminList"></div>`;const a=await getAll("quizzes");$("adminList").innerHTML=a.map(x=>`<div class="item">${esc(x.title)} <button data-del="quiz
